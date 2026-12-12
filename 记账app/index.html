@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="轻记账" />
+  <meta name="theme-color" content="#1f6feb" />
+  <title>轻记账 · 手机记账本</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-frame">
+    <header class="page-head">
+      <div>
+        <h1 id="topbarTitle">💰 轻记账</h1>
+        <p class="page-sub">每月5号结算 · ¥1500 = 存卡 ¥500 + 日常 ¥1000</p>
+      </div>
+      <div class="month-picker" id="monthPickerWrap">
+        <button class="month-btn" id="prevMonthBtn" aria-label="上一期">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <span class="month-label num" id="monthLabel">12.5–1.4</span>
+        <button class="month-btn" id="nextMonthBtn" aria-label="下一期">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="modes">
+      <button class="mode on" data-tab="table">日表</button>
+      <button class="mode" data-tab="list">明细</button>
+      <button class="mode" data-tab="charts">统计</button>
+      <button class="mode" data-tab="settings">设置</button>
+    </nav>
+
+    <main id="viewport">
+      <!-- Daily Table Tab -->
+      <section class="tab-panel active" id="panel-table">
+        <div id="tableHero"></div>
+        <div id="tableBodyWrap"></div>
+      </section>
+
+      <!-- List Tab -->
+      <section class="tab-panel" id="panel-list">
+        <div class="filter-row">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="searchInput" type="search" placeholder="搜索项目、备注或金额…" />
+          </div>
+        </div>
+        <div class="chip-scroll">
+          <button class="chip active" data-list-slot="all">全部</button>
+          <button class="chip" data-list-slot="food">仅吃饭</button>
+          <button class="chip" data-list-slot="play">仅玩乐</button>
+        </div>
+        <div id="listContent"></div>
+      </section>
+
+      <!-- Charts Tab -->
+      <section class="tab-panel" id="panel-charts">
+        <div id="chartsContent"></div>
+      </section>
+
+      <!-- Settings Tab -->
+      <section class="tab-panel" id="panel-settings">
+        <div id="settingsContent"></div>
+      </section>
+    </main>
+
+    <div class="note-box">
+      💡 用法：<br>
+      · <b>账期与分配</b>——默认每月 5 号至下月 5 号前（如 12.5–1.4）为一个周期；每期 ¥1500 先存银行卡 ¥500，剩下 <b>¥1000</b> 用于吃饭和玩乐（可在「设置」调整）。<br>
+      · <b>日表</b>——对应「早 / 中 / 晚 / 玩乐 / 其他 / 预期」，点任意格子就能填金额；<b>预期</b> = 剩余日常可用 ÷ 剩余天数。<br>
+      · <b>备份</b>——数据全存在本机浏览器，可在「设置」里导出 JSON 备份或 CSV 表格。
+    </div>
+  </div>
+
+  <div class="fab-bar">
+    <button class="fab-pill" id="fabAddBtn" aria-label="记一笔">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      <span>记一笔</span>
+    </button>
+  </div>
+
+  <!-- Entry Bottom Sheet -->
+  <div class="sheet-backdrop" id="entryBackdrop">
+    <div class="sheet">
+      <div class="sheet-header">
+        <button class="icon-btn" id="entryCloseBtn" aria-label="关闭">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+        <div class="seg" id="entryKindSeg" style="flex:1;max-width:250px">
+          <button class="seg-btn active" data-entry-kind="spend">日常支出</button>
+          <button class="seg-btn" data-entry-kind="topup">加额</button>
+          <button class="seg-btn" data-entry-kind="save">存卡</button>
+        </div>
+        <button class="btn btn-danger" id="entryDeleteBtn" style="padding:6px 10px;font-size:12px;display:none">删除</button>
+      </div>
+
+      <div class="sheet-body" id="entryBody"></div>
+
+      <div class="entry-composer">
+        <div class="entry-pills">
+          <label class="pill-btn" style="position:relative;cursor:pointer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span id="entryDateText">今天</span>
+            <input id="entryDateInput" type="date" style="position:absolute;inset:0;opacity:0;width:100%;cursor:pointer" />
+          </label>
+        </div>
+
+        <div class="amount-display">
+          <input class="note-input" id="entryNoteInput" type="text" maxlength="40" placeholder="写点备注（可选）…" />
+          <div class="amount-val-wrap">
+            <div class="amount-expr num" id="exprDisplay">0</div>
+            <div class="amount-preview num" id="exprPreview"></div>
+          </div>
+        </div>
+
+        <div class="keypad" id="keypad">
+          <button class="key" data-key="7">7</button>
+          <button class="key" data-key="8">8</button>
+          <button class="key" data-key="9">9</button>
+          <button class="key key-op" data-key="back" aria-label="退格">⌫</button>
+          <button class="key" data-key="4">4</button>
+          <button class="key" data-key="5">5</button>
+          <button class="key" data-key="6">6</button>
+          <button class="key key-op" data-key="+">+</button>
+          <button class="key" data-key="1">1</button>
+          <button class="key" data-key="2">2</button>
+          <button class="key" data-key="3">3</button>
+          <button class="key key-op" data-key="-">-</button>
+          <button class="key" data-key=".">.</button>
+          <button class="key" data-key="0">0</button>
+          <button class="key key-save-next" data-key="save-next">再记</button>
+          <button class="key key-save" data-key="save" id="keySaveBtn">完成</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <span id="toastText"></span>
+    <button class="toast-action" id="toastAction" style="display:none"></button>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "appId": "com.mio.qingjizhang",
+  "appName": "轻记账",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#0f1420"
+  }
+}

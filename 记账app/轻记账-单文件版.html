@@ -1,0 +1,2349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="轻记账" />
+  <meta name="theme-color" content="#1f6feb" />
+  <title>轻记账 · 手机记账本</title>
+  <link rel="icon" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234f8cff%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%231f6feb%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22url(%23bg)%22%2F%3E%0A%20%20%3Crect%20x%3D%22116%22%20y%3D%22136%22%20width%3D%22280%22%20height%3D%22240%22%20rx%3D%2236%22%20fill%3D%22%230f1420%22%20fill-opacity%3D%220.92%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M116%20206H396%22%20stroke%3D%22%232b3547%22%20stroke-width%3D%2210%22%2F%3E%0A%20%20%3Crect%20x%3D%22284%22%20y%3D%22232%22%20width%3D%22124%22%20height%3D%2268%22%20rx%3D%2220%22%20fill%3D%22%233fb96f%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22322%22%20cy%3D%22266%22%20r%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M162%20252H242M162%20300H220%22%20stroke%3D%22%234f8cff%22%20stroke-width%3D%2220%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E%0A" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234f8cff%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%231f6feb%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22url(%23bg)%22%2F%3E%0A%20%20%3Crect%20x%3D%22116%22%20y%3D%22136%22%20width%3D%22280%22%20height%3D%22240%22%20rx%3D%2236%22%20fill%3D%22%230f1420%22%20fill-opacity%3D%220.92%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M116%20206H396%22%20stroke%3D%22%232b3547%22%20stroke-width%3D%2210%22%2F%3E%0A%20%20%3Crect%20x%3D%22284%22%20y%3D%22232%22%20width%3D%22124%22%20height%3D%2268%22%20rx%3D%2220%22%20fill%3D%22%233fb96f%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22322%22%20cy%3D%22266%22%20r%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M162%20252H242M162%20300H220%22%20stroke%3D%22%234f8cff%22%20stroke-width%3D%2220%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E%0A" />
+  <style>
+:root {
+  --bg: #0f1420;
+  --surface: #1a2130;
+  --surface-2: #222b3d;
+  --surface-3: #2a3449;
+  --border: #2b3547;
+  --text: #e8edf6;
+  --text-2: #9aa7bd;
+  --text-3: #6e7b91;
+  --accent: #4f8cff;
+  --accent-soft: rgba(79, 140, 255, 0.16);
+  --accent-text: #ffffff;
+  --expense: #e5534b;
+  --expense-soft: rgba(229, 83, 75, 0.16);
+  --income: #3fb96f;
+  --income-soft: rgba(63, 185, 111, 0.16);
+  --transfer: #4f8cff;
+  --amber: #e0a13c;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+[data-theme="light"] {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --surface-2: #f1f4f9;
+  --surface-3: #e5eaf2;
+  --border: #dce2ec;
+  --text: #151b26;
+  --text-2: #5a6578;
+  --text-3: #8a95a8;
+  --accent: #1f6feb;
+  --accent-soft: rgba(31, 111, 235, 0.12);
+}
+
+[data-accent="green"] {
+  --accent: #3fb96f;
+  --accent-soft: rgba(63, 185, 111, 0.16);
+}
+[data-accent="amber"] {
+  --accent: #e0a13c;
+  --accent-soft: rgba(224, 161, 60, 0.16);
+}
+[data-accent="violet"] {
+  --accent: #8b5cf6;
+  --accent-soft: rgba(139, 92, 246, 0.16);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+}
+
+button {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.app-frame {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 520px;
+  min-height: 100vh;
+  padding: calc(14px + env(safe-area-inset-top)) 12px calc(92px + env(safe-area-inset-bottom));
+}
+
+/* Header matching 背单词.html */
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 2px 4px 12px;
+}
+
+.page-head h1 {
+  font-size: 20px;
+  margin: 0 0 3px;
+  line-height: 1.3;
+}
+
+.page-sub {
+  color: var(--text-2);
+  font-size: 12.5px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.month-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 3px 4px;
+  flex-shrink: 0;
+}
+
+.month-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: var(--text-2);
+}
+
+.month-btn:active {
+  background: var(--surface-2);
+  transform: scale(0.94);
+}
+
+.month-label {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 6px;
+  min-width: 82px;
+  text-align: center;
+}
+
+/* Top Modes bar matching .modes in 背单词.html */
+.modes {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.mode {
+  flex: 1;
+  padding: 11px 4px;
+  border-radius: 10px;
+  text-align: center;
+  background: var(--surface);
+  color: var(--text-2);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 500;
+  user-select: none;
+  transition: all 0.15s;
+}
+
+.mode.on {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.mode:active {
+  transform: scale(0.98);
+}
+
+.tab-panel {
+  display: none;
+  animation: fadeSlide 0.18s var(--ease-spring);
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.hero-card {
+  background: linear-gradient(145deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  margin-bottom: 12px;
+}
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.hero-label {
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+
+.hero-amount {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-top: 4px;
+  color: var(--text);
+}
+
+.hero-pill {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+
+.hero-metric-val {
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.budget-bar-wrap {
+  margin-top: 10px;
+  background: var(--surface-3);
+  border-radius: 999px;
+  height: 7px;
+  overflow: hidden;
+}
+
+.budget-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--income);
+  transition: width 0.35s var(--ease-spring);
+}
+
+.budget-bar-fill.warn { background: var(--amber); }
+.budget-bar-fill.over { background: var(--expense); }
+
+/* Search & Filter */
+.filter-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.search-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 12px;
+}
+
+.search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+}
+
+.chip-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-bottom: 12px;
+}
+.chip-scroll::-webkit-scrollbar { display: none; }
+
+.chip {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--surface);
+  color: var(--text-2);
+  border: 1px solid var(--border);
+}
+
+.chip.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+/* Day group & transaction list */
+.day-group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.day-date {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.tx-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.tx-item:last-child { border-bottom: none; }
+.tx-item:active { background: var(--surface-2); }
+
+.cat-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.tx-meta { flex: 1; min-width: 0; }
+.tx-title { font-size: 15px; font-weight: 600; }
+.tx-note {
+  font-size: 12.5px;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.tx-right { text-align: right; flex-shrink: 0; }
+.tx-amount { font-size: 16px; font-weight: 700; }
+.tx-amount.expense { color: var(--text); }
+.tx-amount.income { color: var(--income); }
+.tx-amount.transfer { color: var(--transfer); }
+.tx-account { font-size: 11.5px; color: var(--text-3); margin-top: 2px; }
+
+/* Empty & Note */
+.empty-box {
+  text-align: center;
+  padding: 32px 16px;
+}
+
+.empty-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 12px;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+
+.empty-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+.empty-desc { font-size: 13.5px; color: var(--text-2); margin-bottom: 16px; line-height: 1.6; }
+
+.note-box {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Buttons */
+.btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+.btn {
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  user-select: none;
+  transition: transform 0.12s;
+}
+
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--accent); color: #ffffff; }
+.btn-secondary { background: var(--surface-3); color: var(--text); }
+.btn-danger { background: var(--expense-soft); color: var(--expense); }
+.btn-block { width: 100%; }
+
+/* Segmented control */
+.seg {
+  display: flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 3px;
+  border-radius: 10px;
+  gap: 3px;
+}
+
+.seg-btn {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+  text-align: center;
+}
+
+.seg-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* Charts */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.kpi-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.kpi-label { font-size: 12px; color: var(--text-2); }
+.kpi-val { font-size: 18px; font-weight: 700; margin-top: 4px; }
+
+.donut-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.donut-svg-box { position: relative; width: 196px; height: 196px; }
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+  padding: 16px;
+}
+
+.rank-item { display: flex; align-items: center; gap: 10px; padding: 9px 0; cursor: pointer; }
+.rank-bar-bg { height: 6px; background: var(--surface-3); border-radius: 999px; overflow: hidden; margin-top: 5px; }
+.rank-bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s var(--ease-spring); }
+.trend-tooltip { font-size: 12px; color: var(--text-2); min-height: 18px; margin-bottom: 6px; display: flex; justify-content: space-between; }
+
+/* Floating Quick Add Bar */
+.fab-bar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 30;
+}
+
+.fab-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  user-select: none;
+  transition: transform 0.14s var(--ease-spring);
+}
+
+.fab-pill:active {
+  transform: scale(0.94);
+}
+
+/* Modal / Bottom Sheet */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(2px);
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.sheet-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 520px;
+  max-height: 92dvh;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 20px 20px 0 0;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(100%);
+  transition: transform 0.26s var(--ease-spring);
+  overflow: hidden;
+}
+
+.sheet-backdrop.open .sheet {
+  transform: translateY(0);
+}
+
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid var(--border);
+  gap: 10px;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: var(--text-2);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.sheet-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px;
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.cat-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+}
+
+.cat-cell.selected {
+  background: var(--surface-2);
+  border-color: var(--accent);
+}
+
+.cat-cell span {
+  font-size: 12px;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.cat-cell.selected span {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Entry Display & Keypad */
+.entry-composer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+}
+
+.entry-pills {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+  overflow-x: auto;
+}
+
+.pill-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.amount-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+
+.note-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+}
+
+.amount-val-wrap { text-align: right; flex-shrink: 0; }
+.amount-expr { font-size: 24px; font-weight: 700; line-height: 1.1; }
+.amount-preview { font-size: 11px; color: var(--text-2); }
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  user-select: none;
+}
+
+.key {
+  height: 46px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 19px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  transition: transform 0.08s, background 0.1s;
+}
+
+.key:active { transform: scale(0.95); background: var(--surface-3); }
+.key-op { background: var(--surface-2); font-size: 17px; }
+.key-save { background: var(--income); color: #06140c; border: none; font-size: 15px; font-weight: 700; }
+.key-save-next { background: var(--accent); color: #ffffff; border: none; font-size: 14px; font-weight: 700; }
+
+/* Settings & Accounts */
+.row-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 10px;
+}
+.row-item:last-child { border-bottom: none; }
+
+.input-field {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  outline: none;
+  font-size: 14px;
+}
+.input-field:focus { border-color: var(--accent); }
+
+.swatch-row { display: flex; gap: 10px; }
+.swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+}
+.swatch.active { border-color: var(--text); transform: scale(1.1); }
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(78px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(16px);
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.22s var(--ease-spring);
+  z-index: 80;
+  white-space: nowrap;
+}
+
+.toast.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+.toast-action { color: var(--income); font-weight: 700; }
+
+/* Dual Pool Hero & Daily Grid Table */
+.hero-sub {
+  font-size: 12px;
+  color: var(--text-2);
+  margin-top: 4px;
+}
+
+.tomorrow-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 10px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.pool-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+
+.pool-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 11px;
+}
+
+.pool-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.pool-meta {
+  font-size: 11px;
+  color: var(--text-2);
+  margin-top: 4px;
+}
+
+.table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.chip-mini {
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--surface);
+  color: var(--text-2);
+  border: 1px solid var(--border);
+}
+
+.chip-mini.on {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.chip-mini.play-btn {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: transparent;
+}
+
+.sheet-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 13px;
+}
+
+.ledger-table th,
+.ledger-table td {
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  text-align: center;
+  padding: 9px 3px;
+  vertical-align: middle;
+}
+
+.ledger-table th:last-child,
+.ledger-table td:last-child {
+  border-right: none;
+}
+
+.ledger-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ledger-table thead th {
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-weight: 600;
+  font-size: 12.5px;
+  padding: 10px 3px;
+}
+
+.diag-th {
+  position: relative;
+  width: 52px;
+  height: 40px;
+  background: linear-gradient(to top right, transparent calc(50% - 0.7px), var(--border) 50%, transparent calc(50% + 0.7px)) var(--surface-2) !important;
+}
+
+.diag-top {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  font-size: 9.5px;
+}
+
+.diag-bot {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  font-size: 9.5px;
+}
+
+.date-col {
+  width: 52px;
+  font-size: 11.5px;
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+.today-row {
+  background: rgba(79, 140, 255, 0.08);
+}
+
+.today-tag {
+  display: inline-block;
+  margin-left: 3px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.play-mini {
+  font-size: 10px;
+  color: var(--amber);
+  margin-top: 2px;
+}
+
+.cell-tap {
+  cursor: pointer;
+  user-select: none;
+  color: var(--text-3);
+  transition: background 0.12s;
+}
+
+.cell-tap:active {
+  background: var(--surface-3);
+}
+
+.cell-tap.has-val {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.cell-dot {
+  opacity: 0.45;
+}
+
+.exp-col {
+  width: 56px;
+  font-weight: 700;
+  color: var(--accent);
+  background: rgba(79, 140, 255, 0.04);
+}
+
+.exp-col.saved {
+  color: var(--income);
+}
+
+.exp-col.over {
+  color: var(--expense);
+}
+
+.day-sum-mini {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-2);
+  margin-top: 1px;
+}
+
+.pool-badge {
+  display: inline-block;
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  margin-left: 4px;
+  font-weight: 600;
+}
+
+.pool-badge.living {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.pool-badge.play {
+  background: rgba(224, 161, 60, 0.18);
+  color: var(--amber);
+}
+
+.slot-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.slot-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.slot-pill.on {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.same-cell-list {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+</style>
+</head>
+<body>
+  <div class="app-frame">
+    <header class="page-head">
+      <div>
+        <h1 id="topbarTitle">💰 轻记账</h1>
+        <p class="page-sub">每月5号结算 · ¥1500 = 存卡 ¥500 + 日常 ¥1000</p>
+      </div>
+      <div class="month-picker" id="monthPickerWrap">
+        <button class="month-btn" id="prevMonthBtn" aria-label="上一期">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <span class="month-label num" id="monthLabel">12.5–1.4</span>
+        <button class="month-btn" id="nextMonthBtn" aria-label="下一期">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="modes">
+      <button class="mode on" data-tab="table">日表</button>
+      <button class="mode" data-tab="list">明细</button>
+      <button class="mode" data-tab="charts">统计</button>
+      <button class="mode" data-tab="settings">设置</button>
+    </nav>
+
+    <main id="viewport">
+      <!-- Daily Table Tab -->
+      <section class="tab-panel active" id="panel-table">
+        <div id="tableHero"></div>
+        <div id="tableBodyWrap"></div>
+      </section>
+
+      <!-- List Tab -->
+      <section class="tab-panel" id="panel-list">
+        <div class="filter-row">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="searchInput" type="search" placeholder="搜索项目、备注或金额…" />
+          </div>
+        </div>
+        <div class="chip-scroll">
+          <button class="chip active" data-list-slot="all">全部</button>
+          <button class="chip" data-list-slot="food">仅吃饭</button>
+          <button class="chip" data-list-slot="play">仅玩乐</button>
+        </div>
+        <div id="listContent"></div>
+      </section>
+
+      <!-- Charts Tab -->
+      <section class="tab-panel" id="panel-charts">
+        <div id="chartsContent"></div>
+      </section>
+
+      <!-- Settings Tab -->
+      <section class="tab-panel" id="panel-settings">
+        <div id="settingsContent"></div>
+      </section>
+    </main>
+
+    <div class="note-box">
+      💡 用法：<br>
+      · <b>账期与分配</b>——默认每月 5 号至下月 5 号前（如 12.5–1.4）为一个周期；每期 ¥1500 先存银行卡 ¥500，剩下 <b>¥1000</b> 用于吃饭和玩乐（可在「设置」调整）。<br>
+      · <b>日表</b>——对应「早 / 中 / 晚 / 玩乐 / 其他 / 预期」，点任意格子就能填金额；<b>预期</b> = 剩余日常可用 ÷ 剩余天数。<br>
+      · <b>备份</b>——数据全存在本机浏览器，可在「设置」里导出 JSON 备份或 CSV 表格。
+    </div>
+  </div>
+
+  <div class="fab-bar">
+    <button class="fab-pill" id="fabAddBtn" aria-label="记一笔">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      <span>记一笔</span>
+    </button>
+  </div>
+
+  <!-- Entry Bottom Sheet -->
+  <div class="sheet-backdrop" id="entryBackdrop">
+    <div class="sheet">
+      <div class="sheet-header">
+        <button class="icon-btn" id="entryCloseBtn" aria-label="关闭">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+        <div class="seg" id="entryKindSeg" style="flex:1;max-width:250px">
+          <button class="seg-btn active" data-entry-kind="spend">日常支出</button>
+          <button class="seg-btn" data-entry-kind="topup">加额</button>
+          <button class="seg-btn" data-entry-kind="save">存卡</button>
+        </div>
+        <button class="btn btn-danger" id="entryDeleteBtn" style="padding:6px 10px;font-size:12px;display:none">删除</button>
+      </div>
+
+      <div class="sheet-body" id="entryBody"></div>
+
+      <div class="entry-composer">
+        <div class="entry-pills">
+          <label class="pill-btn" style="position:relative;cursor:pointer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span id="entryDateText">今天</span>
+            <input id="entryDateInput" type="date" style="position:absolute;inset:0;opacity:0;width:100%;cursor:pointer" />
+          </label>
+        </div>
+
+        <div class="amount-display">
+          <input class="note-input" id="entryNoteInput" type="text" maxlength="40" placeholder="写点备注（可选）…" />
+          <div class="amount-val-wrap">
+            <div class="amount-expr num" id="exprDisplay">0</div>
+            <div class="amount-preview num" id="exprPreview"></div>
+          </div>
+        </div>
+
+        <div class="keypad" id="keypad">
+          <button class="key" data-key="7">7</button>
+          <button class="key" data-key="8">8</button>
+          <button class="key" data-key="9">9</button>
+          <button class="key key-op" data-key="back" aria-label="退格">⌫</button>
+          <button class="key" data-key="4">4</button>
+          <button class="key" data-key="5">5</button>
+          <button class="key" data-key="6">6</button>
+          <button class="key key-op" data-key="+">+</button>
+          <button class="key" data-key="1">1</button>
+          <button class="key" data-key="2">2</button>
+          <button class="key" data-key="3">3</button>
+          <button class="key key-op" data-key="-">-</button>
+          <button class="key" data-key=".">.</button>
+          <button class="key" data-key="0">0</button>
+          <button class="key key-save-next" data-key="save-next">再记</button>
+          <button class="key key-save" data-key="save" id="keySaveBtn">完成</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <span id="toastText"></span>
+    <button class="toast-action" id="toastAction" style="display:none"></button>
+  </div>
+
+  <script>
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'pocket_ledger_v2';
+
+  const DAILY_SLOTS = [
+    { id: 'breakfast', name: '早', color: '#e0a13c' },
+    { id: 'lunch', name: '中', color: '#4f8cff' },
+    { id: 'dinner', name: '晚', color: '#8b5cf6' },
+    { id: 'play', name: '玩乐', color: '#ec4899' },
+    { id: 'other', name: '其他', color: '#3fb96f' }
+  ];
+
+  function roundMoney(n) {
+    return Math.round((Number(n) + Number.EPSILON) * 100) / 100;
+  }
+
+  function formatMoney(n) {
+    const val = roundMoney(n || 0);
+    const absStr = Math.abs(val).toLocaleString('zh-CN', {
+      minimumFractionDigits: val % 1 === 0 ? 0 : 2,
+      maximumFractionDigits: 2
+    });
+    return (val < 0 ? '-' : '') + '¥' + absStr;
+  }
+
+  function formatPlain(n) {
+    const val = roundMoney(n || 0);
+    if (val === 0) return '';
+    return val % 1 === 0 ? String(val) : val.toFixed(2).replace(/0$/, '');
+  }
+
+  function evaluateExpr(raw) {
+    const s = String(raw || '').replace(/\s+/g, '');
+    if (!s || !/^[0-9+\-.]+$/.test(s)) return { valid: false, value: 0 };
+    if (/[+-]{2,}|^[+]|[+-]$/.test(s)) return { valid: false, value: 0 };
+    const normalized = s.startsWith('-') ? '0' + s : s;
+    const parts = normalized.split(/([+-])/);
+    let sum = 0;
+    let sign = 1;
+    for (let i = 0; i < parts.length; i++) {
+      const part = parts[i];
+      if (i % 2 === 1) {
+        sign = part === '-' ? -1 : 1;
+      } else {
+        if (!/^(\d+(\.\d*)?|\.\d+)$/.test(part)) return { valid: false, value: 0 };
+        const num = Number(part);
+        if (!Number.isFinite(num)) return { valid: false, value: 0 };
+        sum += sign * num;
+      }
+    }
+    return { valid: true, value: roundMoney(sum) };
+  }
+
+  function pad2(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  function shiftMonth(ym, delta) {
+    const [y, m] = ym.split('-').map(Number);
+    const d = new Date(y, m - 1 + delta, 1);
+    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}`;
+  }
+
+  function daysInMonth(ym) {
+    const [y, m] = ym.split('-').map(Number);
+    return new Date(y, m, 0).getDate();
+  }
+
+  function clampStartDay(startDay) {
+    const n = Number(startDay);
+    if (!Number.isFinite(n)) return 5;
+    return Math.max(1, Math.min(28, Math.floor(n)));
+  }
+
+  function getCycleKeyForDate(dateStr, cycleStartDay) {
+    const sDay = clampStartDay(cycleStartDay);
+    const ym = dateStr.slice(0, 7);
+    const d = Number(dateStr.slice(8, 10));
+    return d >= sDay ? ym : shiftMonth(ym, -1);
+  }
+
+  function getCycleDates(cycleKey, cycleStartDay) {
+    const sDay = clampStartDay(cycleStartDay);
+    const [y, m] = cycleKey.split('-').map(Number);
+    const start = new Date(y, m - 1, sDay);
+    let end;
+    if (sDay === 1) {
+      end = new Date(y, m, 0);
+    } else {
+      const nextYm = shiftMonth(cycleKey, 1);
+      const [ny, nm] = nextYm.split('-').map(Number);
+      end = new Date(ny, nm - 1, sDay - 1);
+    }
+    const dates = [];
+    const cur = new Date(start.getTime());
+    while (cur <= end) {
+      dates.push(`${cur.getFullYear()}-${pad2(cur.getMonth() + 1)}-${pad2(cur.getDate())}`);
+      cur.setDate(cur.getDate() + 1);
+    }
+    return {
+      startDate: dates[0],
+      endDate: dates[dates.length - 1],
+      dates
+    };
+  }
+
+  /**
+   * Monthly plan over [startDate, endDate] (default 5th to next month's 4th):
+   * - totalAllowance (default 1500) = bankSavings (default 500) + dailyBaseBudget (default 1000)
+   * - expectedDaily(i) = remainingDailyAtStartOfDay(i) / (totalDays - i)
+   */
+  function computeCyclePlan(transactions, cycleKey, settings) {
+    const totalAllowance = roundMoney(settings?.totalAllowance ?? 1500);
+    const bankSavingsBase = roundMoney(settings?.bankSavings ?? 500);
+    const dailyBaseBudget = roundMoney(Math.max(0, totalAllowance - bankSavingsBase));
+    const cycleStartDay = clampStartDay(settings?.cycleStartDay ?? 5);
+
+    const { startDate, endDate, dates } = getCycleDates(cycleKey, cycleStartDay);
+    const totalDays = dates.length;
+    const dateIndex = new Map();
+
+    const days = dates.map((dateStr, idx) => {
+      dateIndex.set(dateStr, idx);
+      return {
+        idx,
+        date: dateStr,
+        breakfast: 0,
+        lunch: 0,
+        dinner: 0,
+        play: 0,
+        other: 0,
+        dailyTopup: 0,
+        dailyTotal: 0,
+        startDailyRemaining: 0,
+        remainingDays: totalDays - idx,
+        expectedDaily: 0,
+        endDailyRemaining: 0
+      };
+    });
+
+    let dailySpentCycle = 0;
+    let dailyTopupCycle = 0;
+    let extraSavedCycle = 0;
+    let foodSpentCycle = 0;
+    let playSpentCycle = 0;
+
+    for (const tx of transactions) {
+      if (!tx.date || !dateIndex.has(tx.date)) continue;
+      const row = days[dateIndex.get(tx.date)];
+      const amt = roundMoney(tx.amount || 0);
+      if (amt <= 0) continue;
+
+      if (tx.kind === 'save') {
+        extraSavedCycle = roundMoney(extraSavedCycle + amt);
+      } else if (tx.kind === 'topup') {
+        row.dailyTopup = roundMoney(row.dailyTopup + amt);
+        dailyTopupCycle = roundMoney(dailyTopupCycle + amt);
+      } else {
+        if (tx.slot === 'breakfast') {
+          row.breakfast = roundMoney(row.breakfast + amt);
+          foodSpentCycle = roundMoney(foodSpentCycle + amt);
+        } else if (tx.slot === 'lunch') {
+          row.lunch = roundMoney(row.lunch + amt);
+          foodSpentCycle = roundMoney(foodSpentCycle + amt);
+        } else if (tx.slot === 'dinner') {
+          row.dinner = roundMoney(row.dinner + amt);
+          foodSpentCycle = roundMoney(foodSpentCycle + amt);
+        } else if (tx.slot === 'play') {
+          row.play = roundMoney(row.play + amt);
+          playSpentCycle = roundMoney(playSpentCycle + amt);
+        } else {
+          row.other = roundMoney(row.other + amt);
+        }
+        row.dailyTotal = roundMoney(row.dailyTotal + amt);
+        dailySpentCycle = roundMoney(dailySpentCycle + amt);
+      }
+    }
+
+    let runningRemaining = dailyBaseBudget;
+    for (const row of days) {
+      runningRemaining = roundMoney(runningRemaining + row.dailyTopup);
+      row.startDailyRemaining = runningRemaining;
+      row.expectedDaily = roundMoney(runningRemaining / row.remainingDays);
+      runningRemaining = roundMoney(runningRemaining - row.dailyTotal);
+      row.endDailyRemaining = runningRemaining;
+    }
+
+    const dailyTotalBudget = roundMoney(dailyBaseBudget + dailyTopupCycle);
+    const bankSavedTotal = roundMoney(bankSavingsBase + extraSavedCycle);
+
+    return {
+      cycleKey,
+      cycleStartDay,
+      startDate,
+      endDate,
+      totalDays,
+      totalAllowance,
+      bankSavingsBase,
+      extraSavedCycle,
+      bankSavedTotal,
+      dailyBaseBudget,
+      dailyTotalBudget,
+      dailySpent: dailySpentCycle,
+      dailyRemaining: roundMoney(dailyTotalBudget - dailySpentCycle),
+      foodSpent: foodSpentCycle,
+      playSpent: playSpentCycle,
+      days
+    };
+  }
+
+  function toCsv(transactions) {
+    const slotNames = {};
+    DAILY_SLOTS.forEach((s) => { slotNames[s.id] = s.name; });
+    const header = ['日期', '类型', '项目', '金额', '备注'];
+    const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const rows = [header.map(esc).join(',')];
+    const sorted = [...transactions].sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt);
+    for (const tx of sorted) {
+      const kindName = tx.kind === 'topup' ? '加额/退款' : tx.kind === 'save' ? '额外存卡' : '日常支出';
+      const itemName = tx.kind === 'topup' ? '补充日常可用' : tx.kind === 'save' ? '存入银行卡' : (slotNames[tx.slot] || '其他');
+      rows.push([
+        tx.date,
+        kindName,
+        itemName,
+        roundMoney(tx.amount).toFixed(2),
+        tx.note || ''
+      ].map(esc).join(','));
+    }
+    return '\uFEFF' + rows.join('\r\n');
+  }
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {
+      evaluateExpr,
+      computeCyclePlan,
+      getCycleDates,
+      getCycleKeyForDate,
+      daysInMonth,
+      toCsv
+    };
+  }
+
+  if (typeof document === 'undefined') return;
+
+  // --- Browser Controller ---
+  function todayStr(offsetDays) {
+    const d = new Date();
+    if (offsetDays) d.setDate(d.getDate() + offsetDays);
+    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  }
+
+  function defaultState() {
+    return {
+      version: 2,
+      transactions: [],
+      settings: {
+        totalAllowance: 1500,
+        bankSavings: 500,
+        cycleStartDay: 5,
+        theme: 'dark',
+        accent: 'blue',
+        showAllDays: false
+      }
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      const parsed = JSON.parse(raw);
+      return {
+        version: 2,
+        transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+        settings: Object.assign({
+          totalAllowance: 1500,
+          bankSavings: 500,
+          cycleStartDay: 5,
+          theme: 'dark',
+          accent: 'blue',
+          showAllDays: false
+        }, parsed.settings || {})
+      };
+    } catch (_) {
+      return defaultState();
+    }
+  }
+
+  let state = loadState();
+  let ui = {
+    tab: 'table',
+    cycleKey: getCycleKeyForDate(todayStr(0), state.settings.cycleStartDay),
+    listSlotFilter: 'all',
+    searchQuery: '',
+    selectedSliceId: null,
+    editingId: null,
+    entryKind: 'spend',
+    entrySlot: 'breakfast',
+    entryDate: todayStr(0),
+    entryExpr: '0',
+    entryNote: '',
+    lastDeleted: null,
+    toastTimer: null
+  };
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (_) {
+      showToast('存储空间不足，请先导出备份');
+    }
+  }
+
+  function haptic() {
+    if (navigator.vibrate) navigator.vibrate(8);
+  }
+
+  function applyTheme() {
+    const root = document.documentElement;
+    const t = state.settings.theme || 'dark';
+    const dark = t === 'dark' || (t === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    root.setAttribute('data-accent', state.settings.accent || 'blue');
+  }
+
+  function showToast(msg, actionLabel, onAction) {
+    const el = document.getElementById('toast');
+    const txt = document.getElementById('toastText');
+    const act = document.getElementById('toastAction');
+    txt.textContent = msg;
+    if (actionLabel && onAction) {
+      act.textContent = actionLabel;
+      act.style.display = 'inline';
+      act.onclick = () => {
+        el.classList.remove('show');
+        onAction();
+      };
+    } else {
+      act.style.display = 'none';
+      act.onclick = null;
+    }
+    el.classList.add('show');
+    clearTimeout(ui.toastTimer);
+    ui.toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
+  }
+
+  function escHtml(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function slotMeta(slotId, kind) {
+    if (kind === 'topup') return { id: 'topup', name: '加额/退款', color: '#3fb96f' };
+    if (kind === 'save') return { id: 'save', name: '额外存卡', color: '#4f8cff' };
+    return DAILY_SLOTS.find((s) => s.id === slotId) || { id: slotId, name: '其他', color: '#9aa7bd' };
+  }
+
+  function formatShortMD(dateStr) {
+    return `${Number(dateStr.slice(5, 7))}.${Number(dateStr.slice(8, 10))}`;
+  }
+
+  function renderHeader() {
+    const { startDate, endDate } = getCycleDates(ui.cycleKey, state.settings.cycleStartDay);
+    document.getElementById('monthLabel').textContent = `${formatShortMD(startDate)}–${formatShortMD(endDate)}`;
+    document.getElementById('monthPickerWrap').style.display = ui.tab === 'settings' ? 'none' : 'inline-flex';
+  }
+
+  function renderHeroCard(plan) {
+    const todayStrVal = todayStr(0);
+    const todayRow = plan.days.find((r) => r.date === todayStrVal);
+    const isCurrentCycle = Boolean(todayRow);
+    const isFutureCycle = plan.startDate > todayStrVal;
+
+    let tomorrowExpected = 0;
+    let remDaysAfterToday = 0;
+    if (isCurrentCycle) {
+      remDaysAfterToday = plan.totalDays - todayRow.idx - 1;
+      tomorrowExpected = remDaysAfterToday > 0
+        ? roundMoney(plan.dailyRemaining / remDaysAfterToday)
+        : plan.dailyRemaining;
+    }
+
+    const dailyPct = plan.dailyTotalBudget > 0
+      ? Math.min(100, Math.max(0, Math.round((plan.dailySpent / plan.dailyTotalBudget) * 100)))
+      : 0;
+    const dailyCls = plan.dailyRemaining < 0 ? 'over' : dailyPct >= 85 ? 'warn' : '';
+
+    let headlineLabel = `本账期日均预期（${formatShortMD(plan.startDate)}–${formatShortMD(plan.endDate)}）`;
+    let headlineVal = roundMoney(plan.dailyTotalBudget / plan.totalDays);
+    let headlineSub = `日常可用 ${formatMoney(plan.dailyTotalBudget)} ÷ ${plan.totalDays}天`;
+
+    if (isCurrentCycle && todayRow) {
+      headlineLabel = `今日(${formatShortMD(todayStrVal)})预期 · 剩余可用 ÷ 剩余天数`;
+      headlineVal = todayRow.expectedDaily;
+      const diff = roundMoney(todayRow.expectedDaily - todayRow.dailyTotal);
+      const diffText = todayRow.dailyTotal === 0
+        ? '今日暂未花钱'
+        : diff >= 0 ? `今日已花 ${formatMoney(todayRow.dailyTotal)}（省 ${formatMoney(diff)}）` : `今日已花 ${formatMoney(todayRow.dailyTotal)}（超 ${formatMoney(Math.abs(diff))}）`;
+      headlineSub = `${formatMoney(todayRow.startDailyRemaining)} ÷ ${todayRow.remainingDays}天 · ${diffText}`;
+    } else if (!isFutureCycle) {
+      headlineLabel = `本期日均实际花销（${formatShortMD(plan.startDate)}–${formatShortMD(plan.endDate)}）`;
+      headlineVal = roundMoney(plan.dailySpent / plan.totalDays);
+      headlineSub = `共花 ${formatMoney(plan.dailySpent)} · 期末结余 ${formatMoney(plan.dailyRemaining)}`;
+    }
+
+    return `
+      <div class="hero-card">
+        <div class="hero-top">
+          <div>
+            <div class="hero-label">${headlineLabel}</div>
+            <div class="hero-amount num" style="color:${headlineVal < 0 ? 'var(--expense)' : 'var(--accent)'}">${formatMoney(headlineVal)} <span style="font-size:13px;font-weight:500;color:var(--text-2)">/ 天</span></div>
+            <div class="hero-sub num">${headlineSub}</div>
+          </div>
+          ${isCurrentCycle && remDaysAfterToday > 0 ? `
+            <div class="tomorrow-pill">
+              <div style="font-size:11px;color:var(--text-2)">明日预期</div>
+              <div class="num" style="font-size:15px;font-weight:700;color:var(--income)">${formatMoney(tomorrowExpected)}</div>
+            </div>` : ''}
+        </div>
+
+        <div class="pool-grid">
+          <div class="pool-box">
+            <div class="pool-head">
+              <span>💳 日常可用</span>
+              <span class="num" style="font-weight:700;color:${plan.dailyRemaining < 0 ? 'var(--expense)' : 'var(--text)'}">剩 ${formatMoney(plan.dailyRemaining)}</span>
+            </div>
+            <div class="pool-meta num">已花 ${formatMoney(plan.dailySpent)} / ${formatMoney(plan.dailyTotalBudget)}（吃 ${formatPlain(plan.foodSpent) || '0'} · 玩 ${formatPlain(plan.playSpent) || '0'}）</div>
+            <div class="budget-bar-wrap"><div class="budget-bar-fill ${dailyCls}" style="width:${dailyPct}%"></div></div>
+          </div>
+
+          <div class="pool-box">
+            <div class="pool-head">
+              <span>🏦 存银行卡</span>
+              <span class="num" style="font-weight:700;color:var(--income)">${formatMoney(plan.bankSavedTotal)}</span>
+            </div>
+            <div class="pool-meta num">本期总额 ${formatMoney(plan.totalAllowance)} = 存卡 ${formatMoney(plan.bankSavingsBase)} + 日常 ${formatMoney(plan.dailyBaseBudget)}</div>
+            <div class="budget-bar-wrap"><div class="budget-bar-fill" style="width:100%;background:var(--income)"></div></div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function renderTableTab() {
+    const plan = computeCyclePlan(state.transactions, ui.cycleKey, state.settings);
+    const todayStrVal = todayStr(0);
+    const isCurrentCycle = todayStrVal >= plan.startDate && todayStrVal <= plan.endDate;
+
+    let rowsToShow = [...plan.days];
+    if (!state.settings.showAllDays && isCurrentCycle) {
+      rowsToShow = rowsToShow.filter((r) => r.date <= todayStrVal || r.dailyTotal > 0);
+    }
+    rowsToShow.sort((a, b) => b.date.localeCompare(a.date));
+
+    const tbodyHtml = rowsToShow.map((r) => {
+      const isToday = r.date === todayStrVal;
+      const overExpected = r.dailyTotal > 0 && r.dailyTotal > r.expectedDaily;
+      const savedExpected = r.dailyTotal > 0 && r.dailyTotal <= r.expectedDaily;
+      const expCls = overExpected ? 'over' : savedExpected ? 'saved' : '';
+
+      const cell = (slotId, val) => `
+        <td class="cell-tap num ${val > 0 ? 'has-val' : ''}" data-cell-date="${r.date}" data-cell-slot="${slotId}">
+          ${val > 0 ? formatPlain(val) : '<span class="cell-dot">·</span>'}
+        </td>`;
+
+      return `
+        <tr class="${isToday ? 'today-row' : ''}">
+          <td class="date-col num">
+            <div>${formatShortMD(r.date)}${isToday ? '<span class="today-tag">今</span>' : ''}</div>
+          </td>
+          ${cell('breakfast', r.breakfast)}
+          ${cell('lunch', r.lunch)}
+          ${cell('dinner', r.dinner)}
+          ${cell('play', r.play)}
+          ${cell('other', r.other)}
+          <td class="exp-col num ${expCls}">
+            <div>${formatPlain(r.expectedDaily) || '0'}</div>
+            ${r.dailyTotal > 0 ? `<div class="day-sum-mini">花 ${formatPlain(r.dailyTotal)}</div>` : ''}
+          </td>
+        </tr>`;
+    }).join('');
+
+    const emptyHint = state.transactions.length === 0 ? `
+      <div class="card" style="padding:14px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+        <div style="font-size:13px;color:var(--text-2)">直接点击下表任意「早 / 中 / 晚 / 玩乐 / 其他」格子就能填金额，或先加载示例体验。</div>
+        <button class="btn btn-secondary" style="padding:8px 12px;font-size:12.5px;flex-shrink:0" data-action="load-demo">加载示例</button>
+      </div>` : '';
+
+    document.getElementById('tableHero').innerHTML = renderHeroCard(plan);
+    document.getElementById('tableBodyWrap').innerHTML = `
+      ${emptyHint}
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="table-toolbar">
+          <span style="font-weight:700;font-size:13.5px">账期 ${formatShortMD(plan.startDate)}–${formatShortMD(plan.endDate)}（${plan.totalDays}天）</span>
+          ${isCurrentCycle ? `<button class="chip-mini ${state.settings.showAllDays ? 'on' : ''}" data-action="toggle-all-days">${state.settings.showAllDays ? '仅看至今日' : '显示整期'}</button>` : ''}
+        </div>
+        <div class="sheet-table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th class="diag-th">
+                  <span class="diag-top">项目</span>
+                  <span class="diag-bot">日期</span>
+                </th>
+                <th>早</th>
+                <th>中</th>
+                <th>晚</th>
+                <th>玩乐</th>
+                <th>其他</th>
+                <th>预期</th>
+              </tr>
+            </thead>
+            <tbody>${tbodyHtml}</tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  function renderListTab() {
+    const { startDate, endDate } = getCycleDates(ui.cycleKey, state.settings.cycleStartDay);
+    const q = ui.searchQuery.trim().toLowerCase();
+    const list = state.transactions
+      .filter((tx) => tx.date >= startDate && tx.date <= endDate)
+      .filter((tx) => {
+        if (ui.listSlotFilter === 'all') return true;
+        if (ui.listSlotFilter === 'food') return tx.kind !== 'topup' && tx.kind !== 'save' && ['breakfast', 'lunch', 'dinner'].includes(tx.slot);
+        if (ui.listSlotFilter === 'play') return tx.kind !== 'topup' && tx.kind !== 'save' && tx.slot === 'play';
+        return true;
+      })
+      .filter((tx) => {
+        if (!q) return true;
+        const meta = slotMeta(tx.slot, tx.kind);
+        return `${meta.name} ${tx.note || ''} ${tx.amount}`.toLowerCase().includes(q);
+      })
+      .sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt);
+
+    if (!list.length) {
+      document.getElementById('listContent').innerHTML = `
+        <div class="card empty-box">
+          <div class="empty-title">本账期暂无匹配记录</div>
+          <div class="empty-desc">点击底部「+ 记一笔」，或在「日表」里直接点早/中/晚/玩乐格子快速记账。</div>
+          <div class="btn-row">
+            <button class="btn btn-primary" data-action="open-add">立即记一笔</button>
+            ${state.transactions.length === 0 ? '<button class="btn btn-secondary" data-action="load-demo">加载示例</button>' : ''}
+          </div>
+        </div>`;
+      return;
+    }
+
+    const groups = new Map();
+    for (const tx of list) {
+      if (!groups.has(tx.date)) groups.set(tx.date, []);
+      groups.get(tx.date).push(tx);
+    }
+
+    let html = '';
+    for (const [dateStr, items] of groups) {
+      const daySpend = items.filter((t) => t.kind !== 'topup' && t.kind !== 'save').reduce((s, t) => s + t.amount, 0);
+      const rows = items.map((tx) => {
+        const meta = slotMeta(tx.slot, tx.kind);
+        const isPos = tx.kind === 'topup' || tx.kind === 'save';
+        return `
+          <div class="tx-item" data-tx-id="${escHtml(tx.id)}">
+            <div class="cat-badge" style="background:${meta.color}22;color:${meta.color};font-weight:700;font-size:13px">
+              ${escHtml(meta.name.slice(0, 2))}
+            </div>
+            <div class="tx-meta">
+              <div class="tx-title">${escHtml(meta.name)}</div>
+              ${tx.note ? `<div class="tx-note">${escHtml(tx.note)}</div>` : ''}
+            </div>
+            <div class="tx-right">
+              <div class="tx-amount ${isPos ? 'income' : 'expense'} num">${tx.kind === 'topup' ? '+' : tx.kind === 'save' ? '存 ' : '-'}${formatMoney(tx.amount)}</div>
+            </div>
+          </div>`;
+      }).join('');
+
+      html += `
+        <div class="day-group">
+          <div class="day-header">
+            <span class="day-date">${Number(dateStr.slice(5, 7))}月${Number(dateStr.slice(8, 10))}日${dateStr === todayStr(0) ? ' · 今天' : ''}</span>
+            <span class="num">${daySpend > 0 ? '花销 ' + formatMoney(daySpend) : ''}</span>
+          </div>
+          ${rows}
+        </div>`;
+    }
+    document.getElementById('listContent').innerHTML = html;
+  }
+
+  function renderChartsTab() {
+    const plan = computeCyclePlan(state.transactions, ui.cycleKey, state.settings);
+    const txs = state.transactions.filter((tx) => tx.date >= plan.startDate && tx.date <= plan.endDate && tx.kind !== 'topup' && tx.kind !== 'save');
+    const total = plan.dailySpent;
+
+    const bySlot = new Map();
+    for (const tx of txs) {
+      bySlot.set(tx.slot, (bySlot.get(tx.slot) || 0) + tx.amount);
+    }
+    const ranked = [...bySlot.entries()]
+      .map(([id, amt]) => ({ id, amount: roundMoney(amt), meta: slotMeta(id, 'spend') }))
+      .sort((a, b) => b.amount - a.amount);
+
+    let donutHtml = '<div class="empty-desc" style="text-align:center;margin:20px 0">本账期暂无日常支出</div>';
+    if (ranked.length) {
+      const r = 72;
+      const circ = 2 * Math.PI * r;
+      let offset = 0;
+      const arcs = ranked.map((item) => {
+        const len = total > 0 ? (item.amount / total) * circ : 0;
+        const active = ui.selectedSliceId === item.id;
+        const s = `<circle cx="96" cy="96" r="${r}" fill="none" stroke="${item.meta.color}" stroke-width="${active ? 28 : 22}" stroke-dasharray="${Math.max(0, len - 2)} ${circ}" stroke-dashoffset="${-offset}" data-slice-id="${escHtml(item.id)}" style="cursor:pointer"/>`;
+        offset += len;
+        return s;
+      }).join('');
+
+      const activeItem = ranked.find((x) => x.id === ui.selectedSliceId);
+      const barsHtml = ranked.map((item) => {
+        const pct = total > 0 ? ((item.amount / total) * 100).toFixed(1) : '0.0';
+        return `
+          <div class="rank-item" data-slice-id="${escHtml(item.id)}">
+            <div style="width:10px;height:10px;border-radius:50%;background:${item.meta.color};flex-shrink:0"></div>
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600">
+                <span>${escHtml(item.meta.name)} <span style="color:var(--text-3)">${pct}%</span></span>
+                <span class="num">${formatMoney(item.amount)}</span>
+              </div>
+              <div class="rank-bar-bg"><div class="rank-bar-fill" style="width:${pct}%;background:${item.meta.color}"></div></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      donutHtml = `
+        <div class="donut-wrap">
+          <div class="donut-svg-box">
+            <svg width="192" height="192" viewBox="0 0 192 192" style="transform:rotate(-90deg)">
+              <circle cx="96" cy="96" r="${r}" fill="none" stroke="var(--surface-3)" stroke-width="22"/>
+              ${arcs}
+            </svg>
+            <div class="donut-center">
+              <div style="font-size:12px;color:var(--text-2)">${activeItem ? escHtml(activeItem.meta.name) : '日常总支出'}</div>
+              <div class="num" style="font-size:18px;font-weight:700;margin:2px 0">${formatMoney(activeItem ? activeItem.amount : total)}</div>
+              <div style="font-size:11px;color:var(--text-3)">${activeItem && total > 0 ? ((activeItem.amount / total) * 100).toFixed(1) + '%' : `${txs.length} 笔`}</div>
+            </div>
+          </div>
+          <div style="width:100%">${barsHtml}</div>
+        </div>`;
+    }
+
+    const maxVal = Math.max(1, ...plan.days.map((d) => d.dailyTotal));
+    const w = 360;
+    const h = 132;
+    const chartH = 100;
+    const step = w / plan.days.length;
+    const barW = Math.max(4, step * 0.62);
+    const barsSvg = plan.days.map((d, i) => {
+      const val = d.dailyTotal;
+      const bh = val > 0 ? Math.max(4, (val / maxVal) * chartH) : 2;
+      const x = i * step + (step - barW) / 2;
+      const y = chartH - bh + 8;
+      const lbl = (i === 0 || (i + 1) % 5 === 0 || i === plan.totalDays - 1) ? String(Number(d.date.slice(8, 10))) : '';
+      return `
+        <g>
+          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="2.5" fill="${val > 0 ? 'var(--accent)' : 'var(--surface-3)'}"/>
+          ${lbl ? `<text x="${(i * step + step / 2).toFixed(1)}" y="${h - 4}" text-anchor="middle" font-size="10" fill="var(--text-3)">${lbl}</text>` : ''}
+        </g>`;
+    }).join('');
+
+    document.getElementById('chartsContent').innerHTML = `
+      <div class="kpi-grid">
+        <div class="kpi-tile"><div class="kpi-label">日常已花 / ¥${plan.dailyTotalBudget}</div><div class="kpi-val num">${formatMoney(plan.dailySpent)}</div></div>
+        <div class="kpi-tile"><div class="kpi-label">日常剩余</div><div class="kpi-val num" style="color:${plan.dailyRemaining < 0 ? 'var(--expense)' : 'var(--income)'}">${formatMoney(plan.dailyRemaining)}</div></div>
+        <div class="kpi-tile"><div class="kpi-label">吃饭（早+中+晚）</div><div class="kpi-val num">${formatMoney(plan.foodSpent)}</div></div>
+        <div class="kpi-tile"><div class="kpi-label">玩乐花销</div><div class="kpi-val num" style="color:var(--amber)">${formatMoney(plan.playSpent)}</div></div>
+      </div>
+      <div class="card">${donutHtml}</div>
+      <div class="card">
+        <div class="trend-tooltip">
+          <span>本期每日花销（${formatShortMD(plan.startDate)}–${formatShortMD(plan.endDate)}）</span>
+          <span class="num">单日峰值 ${formatMoney(total === 0 ? 0 : maxVal)}</span>
+        </div>
+        <svg viewBox="0 0 ${w} ${h}" width="100%" style="display:block;overflow:visible">${barsSvg}</svg>
+      </div>`;
+  }
+
+  function renderSettingsTab() {
+    const accents = [
+      { id: 'blue', color: '#4f8cff' },
+      { id: 'green', color: '#3fb96f' },
+      { id: 'amber', color: '#e0a13c' },
+      { id: 'violet', color: '#8b5cf6' }
+    ];
+    const swatchHtml = accents.map((a) =>
+      `<button class="swatch ${state.settings.accent === a.id ? 'active' : ''}" style="background:${a.color}" data-accent="${a.id}" aria-label="${a.id}"></button>`
+    ).join('');
+
+    const dailyBase = Math.max(0, roundMoney((state.settings.totalAllowance || 1500) - (state.settings.bankSavings || 500)));
+    const sDay = clampStartDay(state.settings.cycleStartDay ?? 5);
+
+    document.getElementById('settingsContent').innerHTML = `
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:12px">账期与资金分配设置</div>
+        <div style="margin-bottom:12px">
+          <div style="font-size:12.5px;color:var(--text-2);margin-bottom:6px">每月发钱 / 账期起始日（1–28 号，默认 5 号 = 本月5号至下月4号）</div>
+          <input id="cycleStartInp" class="input-field num" type="number" min="1" max="28" step="1" value="${sDay}"/>
+        </div>
+        <div style="margin-bottom:12px">
+          <div style="font-size:12.5px;color:var(--text-2);margin-bottom:6px">每期固定总额（元）</div>
+          <input id="totalAllowanceInp" class="input-field num" type="number" min="0" step="50" value="${state.settings.totalAllowance}"/>
+        </div>
+        <div style="margin-bottom:10px">
+          <div style="font-size:12.5px;color:var(--text-2);margin-bottom:6px">每期固定存银行卡（元）</div>
+          <input id="bankSavingsInp" class="input-field num" type="number" min="0" step="50" value="${state.settings.bankSavings}"/>
+        </div>
+        <div style="font-size:12.5px;color:var(--accent);margin-bottom:12px">→ 每期日常可用（吃饭+玩乐+其他）：<b class="num">${formatMoney(dailyBase)}</b></div>
+        <button class="btn btn-primary btn-block" data-action="save-budgets">保存预算与账期设置</button>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:10px">外观与主题</div>
+        <div class="row-item">
+          <span>深浅模式</span>
+          <div class="seg" style="width:190px">
+            <button class="seg-btn ${state.settings.theme === 'dark' ? 'active' : ''}" data-theme-set="dark">深色</button>
+            <button class="seg-btn ${state.settings.theme === 'light' ? 'active' : ''}" data-theme-set="light">浅色</button>
+            <button class="seg-btn ${state.settings.theme === 'auto' ? 'active' : ''}" data-theme-set="auto">自动</button>
+          </div>
+        </div>
+        <div class="row-item">
+          <span>强调色</span>
+          <div class="swatch-row">${swatchHtml}</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:4px">数据备份与恢复</div>
+        <div style="font-size:12px;color:var(--text-2);margin-bottom:12px">当前共保存 ${state.transactions.length} 条记录（存在本机浏览器）。</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <button class="btn btn-secondary" data-action="export-json">导出 JSON 备份</button>
+          <button class="btn btn-secondary" data-action="export-csv">导出 CSV 表格</button>
+          <button class="btn btn-secondary" data-action="import-json">导入恢复备份</button>
+          <button class="btn btn-secondary" data-action="load-demo">加载示例账单</button>
+        </div>
+        <input id="importFileInput" type="file" accept=".json,application/json" style="display:none"/>
+      </div>
+
+      <div class="card">
+        <button class="btn btn-danger btn-block" data-action="clear-all">清空全部账单记录</button>
+      </div>`;
+  }
+
+  function renderAll() {
+    applyTheme();
+    renderHeader();
+    document.querySelectorAll('.tab-panel').forEach((el) => {
+      el.classList.toggle('active', el.id === `panel-${ui.tab}`);
+    });
+    document.querySelectorAll('.mode[data-tab]').forEach((el) => {
+      el.classList.toggle('on', el.dataset.tab === ui.tab);
+    });
+    if (ui.tab === 'table') renderTableTab();
+    else if (ui.tab === 'list') renderListTab();
+    else if (ui.tab === 'charts') renderChartsTab();
+    else if (ui.tab === 'settings') renderSettingsTab();
+  }
+
+  // --- Entry Sheet ---
+  function openEntrySheet(opts) {
+    const o = opts || {};
+    if (o.tx) {
+      ui.editingId = o.tx.id;
+      ui.entryKind = o.tx.kind || 'spend';
+      ui.entrySlot = o.tx.slot || 'breakfast';
+      ui.entryDate = o.tx.date;
+      ui.entryExpr = String(o.tx.amount);
+      ui.entryNote = o.tx.note || '';
+    } else {
+      ui.editingId = null;
+      ui.entryKind = o.kind || 'spend';
+      ui.entrySlot = o.slot || 'breakfast';
+      ui.entryDate = o.date || todayStr(0);
+      ui.entryExpr = '0';
+      ui.entryNote = '';
+    }
+    renderEntrySheet();
+    document.getElementById('entryBackdrop').classList.add('open');
+  }
+
+  function closeEntrySheet() {
+    document.getElementById('entryBackdrop').classList.remove('open');
+  }
+
+  function renderEntrySheet() {
+    document.querySelectorAll('#entryKindSeg .seg-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.entryKind === ui.entryKind);
+    });
+    document.getElementById('entryDeleteBtn').style.display = ui.editingId ? 'inline-flex' : 'none';
+
+    const body = document.getElementById('entryBody');
+    if (ui.entryKind === 'topup') {
+      body.innerHTML = `<div style="font-size:13px;color:var(--text-2)">记录退款、红包或兼职补贴，会增加本账期「日常可用」总额与后续每日预期。</div>`;
+    } else if (ui.entryKind === 'save') {
+      body.innerHTML = `<div style="font-size:13px;color:var(--text-2)">记录本账期除固定 ¥${state.settings.bankSavings} 外额外转入银行卡的存款。</div>`;
+    } else {
+      const existingSameCell = !ui.editingId
+        ? state.transactions.filter((t) => t.date === ui.entryDate && t.kind === 'spend' && t.slot === ui.entrySlot)
+        : [];
+      const existingHtml = existingSameCell.length ? `
+        <div class="same-cell-list">
+          <div style="font-size:11.5px;color:var(--text-2);margin-bottom:6px">当天该格已有记录（点击可修改）：</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            ${existingSameCell.map((t) => `<button class="chip-mini" data-edit-existing="${escHtml(t.id)}">${formatMoney(t.amount)}${t.note ? ' · ' + escHtml(t.note) : ''}</button>`).join('')}
+          </div>
+        </div>` : '';
+
+      body.innerHTML = `
+        <div class="slot-row">
+          ${DAILY_SLOTS.map((s) => `
+            <button class="slot-pill ${s.id === ui.entrySlot ? 'on' : ''}" data-pick-slot="${s.id}">
+              <span style="width:8px;height:8px;border-radius:50%;background:${s.color};display:inline-block"></span>
+              ${escHtml(s.name)}
+            </button>`).join('')}
+        </div>
+        ${existingHtml}`;
+    }
+
+    document.getElementById('entryDateInput').value = ui.entryDate;
+    document.getElementById('entryDateText').textContent =
+      ui.entryDate === todayStr(0) ? '今天' : ui.entryDate === todayStr(-1) ? '昨天' : ui.entryDate.slice(5);
+    document.getElementById('entryNoteInput').value = ui.entryNote;
+    updateExprDisplay();
+  }
+
+  function updateExprDisplay() {
+    document.getElementById('exprDisplay').textContent = ui.entryExpr || '0';
+    const res = evaluateExpr(ui.entryExpr);
+    const hasOp = /[+-]/.test(ui.entryExpr.slice(1));
+    document.getElementById('exprPreview').textContent = hasOp && res.valid ? `= ${formatMoney(res.value)}` : '';
+    document.getElementById('keySaveBtn').textContent = ui.editingId ? '保存' : '完成';
+  }
+
+  function handleKey(k) {
+    haptic();
+    let e = ui.entryExpr || '0';
+    if (k === 'back') {
+      ui.entryExpr = e.length > 1 ? e.slice(0, -1) : '0';
+      updateExprDisplay();
+      return;
+    }
+    if (k === '+' || k === '-') {
+      ui.entryExpr = /[+-]$/.test(e) ? e.slice(0, -1) + k : e + k;
+      updateExprDisplay();
+      return;
+    }
+    if (k === '.') {
+      const seg = e.split(/[+-]/).pop();
+      if (seg.includes('.')) return;
+      ui.entryExpr = e + (seg === '' ? '0.' : '.');
+      updateExprDisplay();
+      return;
+    }
+    const parts = e.split(/([+-])/);
+    const last = parts[parts.length - 1];
+    if (last.includes('.') && last.split('.')[1].length >= 2) return;
+    if (e === '0') e = k;
+    else if (last === '0') e = e.slice(0, -1) + k;
+    else if (e.length < 18) e += k;
+    ui.entryExpr = e;
+    updateExprDisplay();
+  }
+
+  function commitEntry(keepOpen) {
+    const res = evaluateExpr(ui.entryExpr);
+    if (!res.valid || res.value <= 0) {
+      showToast('请输入大于 0 的金额');
+      return;
+    }
+    const note = document.getElementById('entryNoteInput').value.trim();
+    const record = {
+      id: ui.editingId || ('tx_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
+      kind: ui.entryKind,
+      slot: ui.entryKind === 'spend' ? ui.entrySlot : ui.entryKind,
+      amount: res.value,
+      date: ui.entryDate || todayStr(0),
+      note,
+      createdAt: ui.editingId
+        ? (state.transactions.find((t) => t.id === ui.editingId)?.createdAt || Date.now())
+        : Date.now()
+    };
+
+    if (ui.editingId) {
+      const idx = state.transactions.findIndex((t) => t.id === ui.editingId);
+      if (idx >= 0) state.transactions[idx] = record;
+    } else {
+      state.transactions.push(record);
+    }
+
+    ui.cycleKey = getCycleKeyForDate(record.date, state.settings.cycleStartDay);
+    saveState();
+    renderAll();
+
+    if (keepOpen && !ui.editingId) {
+      ui.entryExpr = '0';
+      ui.entryNote = '';
+      renderEntrySheet();
+      showToast('已记一笔，继续下一笔');
+    } else {
+      closeEntrySheet();
+      showToast(ui.editingId ? '已更新记录' : '已记一笔');
+    }
+  }
+
+  function deleteTxById(id) {
+    const idx = state.transactions.findIndex((t) => t.id === id);
+    if (idx < 0) return;
+    const [removed] = state.transactions.splice(idx, 1);
+    ui.lastDeleted = { item: removed, idx };
+    saveState();
+    closeEntrySheet();
+    renderAll();
+    showToast('已删除一条记录', '撤销', () => {
+      if (!ui.lastDeleted) return;
+      state.transactions.splice(ui.lastDeleted.idx, 0, ui.lastDeleted.item);
+      ui.lastDeleted = null;
+      saveState();
+      renderAll();
+      showToast('已恢复记录');
+    });
+  }
+
+  function loadDemoData() {
+    const curCycle = getCycleKeyForDate(todayStr(0), state.settings.cycleStartDay);
+    const { startDate } = getCycleDates(curCycle, state.settings.cycleStartDay);
+    const pickDate = (offset) => {
+      const d = todayStr(-offset);
+      return d < startDate ? startDate : d;
+    };
+    const samples = [
+      { kind: 'spend', slot: 'breakfast', amount: 6, date: pickDate(0), note: '豆浆油条' },
+      { kind: 'spend', slot: 'lunch', amount: 15, date: pickDate(0), note: '食堂套餐' },
+      { kind: 'spend', slot: 'breakfast', amount: 7.5, date: pickDate(1), note: '鸡蛋灌饼' },
+      { kind: 'spend', slot: 'lunch', amount: 16, date: pickDate(1), note: '拌饭' },
+      { kind: 'spend', slot: 'dinner', amount: 14, date: pickDate(1), note: '面条' },
+      { kind: 'spend', slot: 'play', amount: 28, date: pickDate(1), note: '奶茶甜品' },
+      { kind: 'spend', slot: 'breakfast', amount: 5, date: pickDate(2), note: '面包牛奶' },
+      { kind: 'spend', slot: 'lunch', amount: 17, date: pickDate(2), note: '鸡排饭' },
+      { kind: 'spend', slot: 'dinner', amount: 13, date: pickDate(2), note: '饺子' },
+      { kind: 'spend', slot: 'other', amount: 12, date: pickDate(2), note: '纸巾日用品' }
+    ];
+    for (const s of samples) {
+      state.transactions.push({
+        id: 'tx_demo_' + Math.random().toString(36).slice(2, 8),
+        ...s,
+        createdAt: Date.now() - Math.floor(Math.random() * 100000)
+      });
+    }
+    ui.cycleKey = curCycle;
+    saveState();
+    renderAll();
+    showToast('已加载示例账单');
+  }
+
+  function downloadBlob(content, filename, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function bindEvents() {
+    document.getElementById('prevMonthBtn').onclick = () => {
+      ui.cycleKey = shiftMonth(ui.cycleKey, -1);
+      ui.selectedSliceId = null;
+      renderAll();
+    };
+    document.getElementById('nextMonthBtn').onclick = () => {
+      ui.cycleKey = shiftMonth(ui.cycleKey, 1);
+      ui.selectedSliceId = null;
+      renderAll();
+    };
+
+    document.querySelectorAll('.mode[data-tab]').forEach((btn) => {
+      btn.onclick = () => {
+        haptic();
+        ui.tab = btn.dataset.tab;
+        renderAll();
+      };
+    });
+
+    document.getElementById('fabAddBtn').onclick = () => {
+      haptic();
+      openEntrySheet({ kind: 'spend', slot: 'breakfast', date: todayStr(0) });
+    };
+
+    document.getElementById('searchInput').oninput = (e) => {
+      ui.searchQuery = e.target.value;
+      renderListTab();
+    };
+
+    document.querySelectorAll('[data-list-slot]').forEach((chip) => {
+      chip.onclick = () => {
+        ui.listSlotFilter = chip.dataset.listSlot;
+        document.querySelectorAll('[data-list-slot]').forEach((c) => c.classList.toggle('active', c === chip));
+        renderListTab();
+      };
+    });
+
+    // Entry Sheet
+    document.getElementById('entryBackdrop').onclick = (e) => {
+      if (e.target.id === 'entryBackdrop') closeEntrySheet();
+    };
+    document.getElementById('entryCloseBtn').onclick = closeEntrySheet;
+    document.getElementById('entryDeleteBtn').onclick = () => {
+      if (ui.editingId) deleteTxById(ui.editingId);
+    };
+    document.querySelectorAll('#entryKindSeg .seg-btn').forEach((btn) => {
+      btn.onclick = () => {
+        ui.entryKind = btn.dataset.entryKind;
+        renderEntrySheet();
+      };
+    });
+    document.getElementById('entryBody').onclick = (e) => {
+      const slotBtn = e.target.closest('[data-pick-slot]');
+      if (slotBtn) {
+        haptic();
+        ui.entrySlot = slotBtn.dataset.pickSlot;
+        renderEntrySheet();
+        return;
+      }
+      const editExisting = e.target.closest('[data-edit-existing]');
+      if (editExisting) {
+        const tx = state.transactions.find((t) => t.id === editExisting.dataset.editExisting);
+        if (tx) openEntrySheet({ tx });
+      }
+    };
+    document.getElementById('entryDateInput').onchange = (e) => {
+      ui.entryDate = e.target.value || todayStr(0);
+      renderEntrySheet();
+    };
+    document.getElementById('keypad').onclick = (e) => {
+      const btn = e.target.closest('[data-key]');
+      if (!btn) return;
+      const k = btn.dataset.key;
+      if (k === 'save') commitEntry(false);
+      else if (k === 'save-next') commitEntry(true);
+      else handleKey(k);
+    };
+
+    // Viewport delegations
+    document.getElementById('viewport').onclick = (e) => {
+      const cellEl = e.target.closest('[data-cell-date]');
+      if (cellEl) {
+        haptic();
+        openEntrySheet({
+          kind: 'spend',
+          slot: cellEl.dataset.cellSlot,
+          date: cellEl.dataset.cellDate
+        });
+        return;
+      }
+      const txEl = e.target.closest('[data-tx-id]');
+      if (txEl) {
+        const tx = state.transactions.find((t) => t.id === txEl.dataset.txId);
+        if (tx) openEntrySheet({ tx });
+        return;
+      }
+      const sliceEl = e.target.closest('[data-slice-id]');
+      if (sliceEl) {
+        const id = sliceEl.dataset.sliceId;
+        ui.selectedSliceId = ui.selectedSliceId === id ? null : id;
+        renderChartsTab();
+        return;
+      }
+      const themeBtn = e.target.closest('[data-theme-set]');
+      if (themeBtn) {
+        state.settings.theme = themeBtn.dataset.themeSet;
+        saveState();
+        renderAll();
+        return;
+      }
+      const accentBtn = e.target.closest('[data-accent]');
+      if (accentBtn) {
+        state.settings.accent = accentBtn.dataset.accent;
+        saveState();
+        renderAll();
+        return;
+      }
+      const actEl = e.target.closest('[data-action]');
+      if (!actEl) return;
+      const action = actEl.dataset.action;
+      if (action === 'open-add') openEntrySheet({ kind: 'spend', date: todayStr(0) });
+      else if (action === 'load-demo') loadDemoData();
+      else if (action === 'toggle-all-days') {
+        state.settings.showAllDays = !state.settings.showAllDays;
+        saveState();
+        renderTableTab();
+      } else if (action === 'save-budgets') {
+        const sDay = clampStartDay(document.getElementById('cycleStartInp').value);
+        const tot = Number(document.getElementById('totalAllowanceInp').value);
+        const sav = Number(document.getElementById('bankSavingsInp').value);
+        state.settings.cycleStartDay = sDay;
+        state.settings.totalAllowance = Number.isFinite(tot) && tot >= 0 ? roundMoney(tot) : 1500;
+        state.settings.bankSavings = Number.isFinite(sav) && sav >= 0 ? roundMoney(sav) : 500;
+        ui.cycleKey = getCycleKeyForDate(todayStr(0), sDay);
+        saveState();
+        renderAll();
+        showToast('预算与账期设置已保存');
+      } else if (action === 'export-json') {
+        downloadBlob(JSON.stringify(state, null, 2), `pocket-ledger-${todayStr(0)}.json`, 'application/json');
+        showToast('已导出 JSON 备份');
+      } else if (action === 'export-csv') {
+        downloadBlob(toCsv(state.transactions), `pocket-ledger-${todayStr(0)}.csv`, 'text/csv;charset=utf-8');
+        showToast('已导出 CSV 表格');
+      } else if (action === 'import-json') {
+        const inp = document.getElementById('importFileInput');
+        inp.onchange = (ev) => {
+          const file = ev.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const data = JSON.parse(String(reader.result));
+              if (!Array.isArray(data.transactions)) throw new Error('invalid');
+              state = Object.assign(defaultState(), data);
+              ui.cycleKey = getCycleKeyForDate(todayStr(0), state.settings.cycleStartDay);
+              saveState();
+              renderAll();
+              showToast(`已恢复 ${state.transactions.length} 条记录`);
+            } catch (_) {
+              showToast('备份文件格式无效');
+            }
+          };
+          reader.readAsText(file);
+        };
+        inp.click();
+      } else if (action === 'clear-all') {
+        if (confirm('确定要清空所有账单记录吗？建议先导出 JSON 备份。')) {
+          state.transactions = [];
+          saveState();
+          renderAll();
+          showToast('已清空所有账单');
+        }
+      }
+    };
+  }
+
+  function registerSw() {
+    if (window.Capacitor) return;
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+        .then((reg) => reg.update())
+        .catch(() => {});
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    bindEvents();
+    renderAll();
+    registerSw();
+  });
+})();
+
+</script>
+</body>
+</html>
