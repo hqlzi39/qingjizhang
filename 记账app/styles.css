@@ -1024,3 +1024,22 @@ button {
   padding-top: 10px;
   border-top: 1px dashed var(--border);
 }
+
+.backup-textarea {
+  width: 100%;
+  min-height: 190px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+}
+
+.backup-textarea:focus {
+  border-color: var(--accent);
+}

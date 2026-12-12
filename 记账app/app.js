@@ -181,9 +181,13 @@
     for (const row of days) {
       runningRemaining = roundMoney(runningRemaining + row.dailyTopup);
       row.startDailyRemaining = runningRemaining;
-      row.expectedDaily = roundMoney(runningRemaining / row.remainingDays);
+      row.startExpectedDaily = roundMoney(runningRemaining / row.remainingDays);
       runningRemaining = roundMoney(runningRemaining - row.dailyTotal);
       row.endDailyRemaining = runningRemaining;
+      const daysAfter = row.remainingDays - 1;
+      row.expectedDaily = row.dailyTotal > 0
+        ? (daysAfter > 0 ? roundMoney(runningRemaining / daysAfter) : runningRemaining)
+        : row.startExpectedDaily;
     }
 
     const dailyTotalBudget = roundMoney(dailyBaseBudget + dailyTopupCycle);
@@ -394,13 +398,21 @@
     let headlineSub = `日常可用 ${formatMoney(plan.dailyTotalBudget)} ÷ ${plan.totalDays}天`;
 
     if (isCurrentCycle && todayRow) {
-      headlineLabel = `今日(${formatShortMD(todayStrVal)})预期 · 剩余可用 ÷ 剩余天数`;
-      headlineVal = todayRow.expectedDaily;
-      const diff = roundMoney(todayRow.expectedDaily - todayRow.dailyTotal);
-      const diffText = todayRow.dailyTotal === 0
+      const denomDays = todayRow.dailyTotal > 0
+        ? Math.max(1, remDaysAfterToday)
+        : todayRow.remainingDays;
+      const denomLabel = todayRow.dailyTotal > 0
+        ? (remDaysAfterToday > 0 ? `剩余 ${remDaysAfterToday} 天（明日起）` : '本期最后 1 天')
+        : `含今天共剩 ${todayRow.remainingDays} 天`;
+      headlineLabel = `实时日均预期 · 当前剩余 ÷ 剩余天数`;
+      headlineVal = roundMoney(plan.dailyRemaining / denomDays);
+      const diff = roundMoney(todayRow.startExpectedDaily - todayRow.dailyTotal);
+      const todayNote = todayRow.dailyTotal === 0
         ? '今日暂未花钱'
-        : diff >= 0 ? `今日已花 ${formatMoney(todayRow.dailyTotal)}（省 ${formatMoney(diff)}）` : `今日已花 ${formatMoney(todayRow.dailyTotal)}（超 ${formatMoney(Math.abs(diff))}）`;
-      headlineSub = `${formatMoney(todayRow.startDailyRemaining)} ÷ ${todayRow.remainingDays}天 · ${diffText}`;
+        : diff >= 0
+          ? `今日已花 ${formatMoney(todayRow.dailyTotal)}（比原预期省 ${formatMoney(diff)}）`
+          : `今日已花 ${formatMoney(todayRow.dailyTotal)}（比原预期超 ${formatMoney(Math.abs(diff))}）`;
+      headlineSub = `当前剩 ${formatMoney(plan.dailyRemaining)} ÷ ${denomLabel} · ${todayNote}`;
     } else if (!isFutureCycle) {
       headlineLabel = `本期日均实际花销（${formatShortMD(plan.startDate)}–${formatShortMD(plan.endDate)}）`;
       headlineVal = roundMoney(plan.dailySpent / plan.totalDays);
@@ -415,10 +427,10 @@
             <div class="hero-amount num" style="color:${headlineVal < 0 ? 'var(--expense)' : 'var(--accent)'}">${formatMoney(headlineVal)} <span style="font-size:13px;font-weight:500;color:var(--text-2)">/ 天</span></div>
             <div class="hero-sub num">${headlineSub}</div>
           </div>
-          ${isCurrentCycle && remDaysAfterToday > 0 ? `
+          ${isCurrentCycle && todayRow ? `
             <div class="tomorrow-pill">
-              <div style="font-size:11px;color:var(--text-2)">明日预期</div>
-              <div class="num" style="font-size:15px;font-weight:700;color:var(--income)">${formatMoney(tomorrowExpected)}</div>
+              <div style="font-size:11px;color:var(--text-2)">今日原预期</div>
+              <div class="num" style="font-size:15px;font-weight:700;color:var(--text)">${formatMoney(todayRow.startExpectedDaily)}</div>
             </div>` : ''}
         </div>
 
@@ -457,8 +469,8 @@
 
     const tbodyHtml = rowsToShow.map((r) => {
       const isToday = r.date === todayStrVal;
-      const overExpected = r.dailyTotal > 0 && r.dailyTotal > r.expectedDaily;
-      const savedExpected = r.dailyTotal > 0 && r.dailyTotal <= r.expectedDaily;
+      const overExpected = r.dailyTotal > 0 && r.dailyTotal > r.startExpectedDaily;
+      const savedExpected = r.dailyTotal > 0 && r.dailyTotal <= r.startExpectedDaily;
       const expCls = overExpected ? 'over' : savedExpected ? 'saved' : '';
 
       const cell = (slotId, val) => `
@@ -973,6 +985,135 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  function copyToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopy(text));
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.getElementById('backupTextarea');
+    if (!ta) return false;
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    try {
+      return document.execCommand('copy');
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function applyImportedJsonText(rawText) {
+    try {
+      const data = JSON.parse(String(rawText || '').trim());
+      if (!Array.isArray(data.transactions)) throw new Error('invalid');
+      state = Object.assign(defaultState(), data);
+      ui.cycleKey = getCycleKeyForDate(todayStr(0), state.settings.cycleStartDay);
+      saveState();
+      closeBackupModal();
+      renderAll();
+      showToast(`已恢复 ${state.transactions.length} 条记录`);
+      return true;
+    } catch (_) {
+      showToast('备份内容格式无效，请确认粘贴完整 JSON');
+      return false;
+    }
+  }
+
+  function ensureBackupModal() {
+    let backdrop = document.getElementById('backupBackdrop');
+    if (backdrop) return backdrop;
+    backdrop = document.createElement('div');
+    backdrop.className = 'sheet-backdrop';
+    backdrop.id = 'backupBackdrop';
+    backdrop.innerHTML = `
+      <div class="sheet" style="max-height:84dvh">
+        <div class="sheet-header">
+          <button class="icon-btn" id="backupCloseBtn" aria-label="关闭">✕</button>
+          <div id="backupTitle" style="font-weight:700;font-size:15px;flex:1;text-align:center">数据备份</div>
+          <div style="width:34px"></div>
+        </div>
+        <div class="sheet-body">
+          <div id="backupHint" style="font-size:12.5px;color:var(--text-2);margin-bottom:8px"></div>
+          <textarea id="backupTextarea" class="backup-textarea" style="width:100%;min-height:180px;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:12px" spellcheck="false"></textarea>
+          <div id="backupActions" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"></div>
+        </div>
+      </div>`;
+    document.body.appendChild(backdrop);
+    backdrop.onclick = (e) => { if (e.target === backdrop) closeBackupModal(); };
+    document.getElementById('backupCloseBtn').onclick = closeBackupModal;
+    return backdrop;
+  }
+
+  function openBackupModal(mode) {
+    ensureBackupModal();
+    const titleEl = document.getElementById('backupTitle');
+    const hintEl = document.getElementById('backupHint');
+    const ta = document.getElementById('backupTextarea');
+    const actEl = document.getElementById('backupActions');
+
+    if (mode === 'json' || mode === 'csv') {
+      const isCsv = mode === 'csv';
+      const content = isCsv ? toCsv(state.transactions) : JSON.stringify(state, null, 2);
+      const filename = `pocket-ledger-${todayStr(0)}.${isCsv ? 'csv' : 'json'}`;
+      const mime = isCsv ? 'text/csv;charset=utf-8' : 'application/json';
+
+      titleEl.textContent = isCsv ? '导出 CSV 表格' : '导出 JSON 备份';
+      hintEl.textContent = '在手机 App 内建议点「一键复制」，粘贴到微信文件传输助手或备忘录保存；电脑浏览器可直接下载文件。';
+      ta.readOnly = true;
+      ta.value = content;
+      ta.placeholder = '';
+      actEl.innerHTML = `
+        <button class="btn btn-primary" id="bkCopyBtn">一键复制内容</button>
+        <button class="btn btn-secondary" id="bkShareBtn">${navigator.share ? '分享保存' : '下载文件'}</button>`;
+
+      document.getElementById('bkCopyBtn').onclick = () => {
+        copyToClipboard(content).then((ok) => showToast(ok ? '已复制到剪贴板，快去粘贴保存吧' : '请长按文本框全选复制'));
+      };
+      document.getElementById('bkShareBtn').onclick = () => {
+        if (navigator.share) {
+          navigator.share({ title: filename, text: content }).catch(() => {
+            downloadBlob(content, filename, mime);
+          });
+        } else {
+          downloadBlob(content, filename, mime);
+          showToast('已触发文件下载');
+        }
+      };
+    } else {
+      titleEl.textContent = '导入恢复备份';
+      hintEl.textContent = '把之前复制的 JSON 备份文本粘贴到下方，点「确认恢复」即可；也支持从本地选择 .json 文件。';
+      ta.readOnly = false;
+      ta.value = '';
+      ta.placeholder = '在此粘贴 JSON 备份文本…';
+      actEl.innerHTML = `
+        <button class="btn btn-primary" id="bkRestoreBtn">确认恢复</button>
+        <button class="btn btn-secondary" id="bkFileBtn">选择 .json 文件</button>`;
+
+      document.getElementById('bkRestoreBtn').onclick = () => {
+        applyImportedJsonText(ta.value);
+      };
+      document.getElementById('bkFileBtn').onclick = () => {
+        const inp = document.getElementById('importFileInput');
+        inp.onchange = (ev) => {
+          const file = ev.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => applyImportedJsonText(reader.result);
+          reader.readAsText(file);
+        };
+        inp.click();
+      };
+    }
+    document.getElementById('backupBackdrop').classList.add('open');
+  }
+
+  function closeBackupModal() {
+    document.getElementById('backupBackdrop').classList.remove('open');
+  }
+
   function bindEvents() {
     document.getElementById('prevMonthBtn').onclick = () => {
       ui.cycleKey = shiftMonth(ui.cycleKey, -1);
@@ -1010,6 +1151,16 @@
         renderListTab();
       };
     });
+
+    // Backup Modal (safe if index.html is older)
+    const bkBackdrop = document.getElementById('backupBackdrop');
+    if (bkBackdrop) {
+      bkBackdrop.onclick = (e) => {
+        if (e.target.id === 'backupBackdrop') closeBackupModal();
+      };
+    }
+    const bkClose = document.getElementById('backupCloseBtn');
+    if (bkClose) bkClose.onclick = closeBackupModal;
 
     // Entry Sheet
     document.getElementById('entryBackdrop').onclick = (e) => {
@@ -1112,33 +1263,11 @@
         renderAll();
         showToast('预算与账期设置已保存');
       } else if (action === 'export-json') {
-        downloadBlob(JSON.stringify(state, null, 2), `pocket-ledger-${todayStr(0)}.json`, 'application/json');
-        showToast('已导出 JSON 备份');
+        openBackupModal('json');
       } else if (action === 'export-csv') {
-        downloadBlob(toCsv(state.transactions), `pocket-ledger-${todayStr(0)}.csv`, 'text/csv;charset=utf-8');
-        showToast('已导出 CSV 表格');
+        openBackupModal('csv');
       } else if (action === 'import-json') {
-        const inp = document.getElementById('importFileInput');
-        inp.onchange = (ev) => {
-          const file = ev.target.files?.[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = () => {
-            try {
-              const data = JSON.parse(String(reader.result));
-              if (!Array.isArray(data.transactions)) throw new Error('invalid');
-              state = Object.assign(defaultState(), data);
-              ui.cycleKey = getCycleKeyForDate(todayStr(0), state.settings.cycleStartDay);
-              saveState();
-              renderAll();
-              showToast(`已恢复 ${state.transactions.length} 条记录`);
-            } catch (_) {
-              showToast('备份文件格式无效');
-            }
-          };
-          reader.readAsText(file);
-        };
-        inp.click();
+        openBackupModal('import');
       } else if (action === 'clear-all') {
         if (confirm('确定要清空所有账单记录吗？建议先导出 JSON 备份。')) {
           state.transactions = [];
