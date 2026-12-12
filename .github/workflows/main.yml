@@ -27,7 +27,29 @@ jobs:
       - name: Prepare web assets in www/
         run: |
           mkdir -p www
-          cp index.html styles.css app.js icon-192.png icon-512.png icon.svg manifest.webmanifest sw.js www/
+          INDEX_FILE=$(find . -maxdepth 3 -name 'index.html' -not -path './www/*' | head -n 1)
+          if [ -n "$INDEX_FILE" ]; then
+            SRC_DIR=$(dirname "$INDEX_FILE")
+            echo "Found index.html in: $SRC_DIR"
+            for f in index.html styles.css app.js icon-192.png icon-512.png icon.svg manifest.webmanifest sw.js; do
+              if [ -f "$SRC_DIR/$f" ]; then cp "$SRC_DIR/$f" www/; fi
+            done
+            if [ -f "$SRC_DIR/capacitor.config.json" ] && [ ! -f capacitor.config.json ]; then
+              cp "$SRC_DIR/capacitor.config.json" capacitor.config.json
+            fi
+          else
+            SINGLE=$(find . -maxdepth 3 -name '*轻记账*.html' -not -path './www/*' | head -n 1)
+            if [ -n "$SINGLE" ]; then
+              echo "Found single html: $SINGLE"
+              cp "$SINGLE" www/index.html
+            else
+              echo "ERROR: 仓库里还没有找到 index.html 或 轻记账.html，请先到 Code 页面上传桌面 记账app 里的文件！"
+              exit 1
+            fi
+          fi
+          if [ ! -f capacitor.config.json ]; then
+            echo '{"appId":"com.mio.qingjizhang","appName":"轻记账","webDir":"www","android":{"backgroundColor":"#0f1420"}}' > capacitor.config.json
+          fi
 
       - name: Install Capacitor and add Android project
         run: |
@@ -37,15 +59,19 @@ jobs:
 
       - name: Apply custom app icons
         run: |
-          rm -rf android/app/src/main/res/mipmap-anydpi-v26
-          for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
-            mkdir -p "android/app/src/main/res/$dir"
-            cp icon-192.png "android/app/src/main/res/$dir/ic_launcher.png"
-            cp icon-192.png "android/app/src/main/res/$dir/ic_launcher_round.png"
-            cp icon-192.png "android/app/src/main/res/$dir/ic_launcher_foreground.png"
-          done
-          cp icon-512.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
-          cp icon-512.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
+          if [ -f www/icon-192.png ]; then
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
+            for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+              mkdir -p "android/app/src/main/res/$dir"
+              cp www/icon-192.png "android/app/src/main/res/$dir/ic_launcher.png"
+              cp www/icon-192.png "android/app/src/main/res/$dir/ic_launcher_round.png"
+              cp www/icon-192.png "android/app/src/main/res/$dir/ic_launcher_foreground.png"
+            done
+            if [ -f www/icon-512.png ]; then
+              cp www/icon-512.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+              cp www/icon-512.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
+            fi
+          fi
 
       - name: Build Debug APK (signed for direct install)
         run: |
